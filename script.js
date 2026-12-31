@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s),
-  C = ["#ff3d9a", "#22e4ff", "#ffd166", "#8dff6a"],
+  C = ["#7c8cff", "#38cfe0", "#f2c572", "#5fd6a4"],
   calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 $("#spin").innerHTML = [
   ["Code", "Java, Python"],
@@ -14,7 +14,7 @@ $("#spin").innerHTML = [
       `<div style="background:${C[i % 4]};transform:rotateY(${i * 60}deg) translateZ(170px)"><b>${s[0]}</b>${s[1]}</div>`,
   )
   .join("");
-const T = (x, y, s, z = 12, f = "#160a3a") =>
+const T = (x, y, s, z = 12, f = "#0b1124") =>
     `<text x="${x}" y="${y}" font-size="${z}" font-weight="700" fill="${f}">${s}</text>`,
   R = (x, y, w, h, f, r = 6) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,
@@ -23,9 +23,9 @@ const T = (x, y, s, z = 12, f = "#160a3a") =>
   O = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
   win = (t, b) =>
     R(10, 8, 300, 164, "#fff", 12) +
-    R(10, 8, 300, 24, "#d7cffa", 12) +
-    O(24, 20, 4, "#ff3d9a") +
-    O(37, 20, 4, "#ffd166") +
+    R(10, 8, 300, 24, "#c6d0ea", 12) +
+    O(24, 20, 4, "#7c8cff") +
+    O(37, 20, 4, "#f2c572") +
     O(50, 20, 4, "#3c6") +
     T(66, 24, t, 11) +
     b;
@@ -35,7 +35,7 @@ const S = {
     R(18, 38, 284, 126, "#dff3e4") +
       L("M18 70H302M18 126H302M80 38V164M170 38V164M250 38V164", "#fff", 10) +
       L("M45 150L80 126H170V70H250L280 50", "#1c9c5a", 6) +
-      L("M45 150H170L250 100L280 50", "#ff3d9a", 3) +
+      L("M45 150H170L250 100L280 50", "#7c8cff", 3) +
       O(45, 150, 8, "#2563eb") +
       '<path d="M280 56c-18-22-8-32 0-32s18 10 0 32z" fill="#e11d48"/>' +
       O(280, 35, 4, "#fff") +
@@ -59,7 +59,7 @@ const S = {
   social: win(
     "SocialSync AI",
     R(22, 42, 100, 120, "#ede9fe") +
-      R(30, 50, 84, 52, "#ffd166") +
+      R(30, 50, 84, 52, "#f2c572") +
       O(52, 66, 8, "#fff") +
       '<path d="M32 102l28-30 18 18 14-12 22 24z" fill="#ff7a59"/>' +
       L("M30 114h80M30 126h62", "#998", 5) +
@@ -99,7 +99,7 @@ const S = {
             44 + i * 28,
             m[1] * 1.5,
             17,
-            ["#ff3d9a", "#7c3aed", "#0891b2", "#f59e0b"][i],
+            ["#7c8cff", "#7c3aed", "#0891b2", "#f59e0b"][i],
           ) +
           T(118 + m[1] * 1.5, 57 + i * 28, m[1] + "%", 11),
       )
@@ -114,14 +114,14 @@ const S = {
         "#887",
         4,
       ) +
-      R(40, 104, 58, 11, "#ffd16699") +
+      R(40, 104, 58, 11, "#f2c57299") +
       '<circle cx="228" cy="88" r="38" fill="none" stroke="#eee" stroke-width="10"/>' +
       L("M228 50a38 38 0 1 1-37 47", "#16a34a", 10) +
       T(214, 95, "ATS", 15) +
       T(176, 148, "✓ Skills found", 11) +
       T(176, 163, "! Add a summary", 11) +
-      L("M128 122l24 24", "#160a3a", 7) +
-      '<circle cx="115" cy="109" r="19" fill="#22e4ff55" stroke="#160a3a" stroke-width="5"/>',
+      L("M128 122l24 24", "#0b1124", 7) +
+      '<circle cx="115" cy="109" r="19" fill="#38cfe055" stroke="#0b1124" stroke-width="5"/>',
   ),
   fake: win(
     "FakeGuard",
@@ -163,7 +163,7 @@ $("#proj").innerHTML = [
   [
     "social",
     "SocialSync AI",
-    "Social Media Optimisation",
+    "Social Media Optimisation, Dec 2026",
     [
       "Adapts one post for Instagram, Facebook, LinkedIn and Threads",
       "Human review, unified publishing and analytics",
@@ -173,7 +173,7 @@ $("#proj").innerHTML = [
     [
     "map",
     "SafeRoute",
-    "Safety-Focused Navigation",
+    "Safety-Focused Navigation, Jun 2026",
     [
       "Fastest, safest and balanced routes for walking, biking and driving",
       "Live incident reports and SOS alerts",
@@ -205,7 +205,7 @@ $("#proj").innerHTML = [
    [
     "health",
     "Symptoms Checker",
-    "Smart Health Prediction",
+    "Smart Health Prediction, Mar 2026",
     [
       "Predicts diseases from symptoms",
       "Supervised learning on medical datasets",
@@ -345,7 +345,8 @@ function build(px, py) {
 const snap = document.createElement("canvas");
 let stars = [],
   mx0 = 0,
-  my0 = 0;
+  my0 = 0,
+  warp = 0;
 function size() {
   W = g.width = innerWidth;
   H = g.height = innerHeight;
@@ -360,17 +361,17 @@ function tech(t) {
     cx = W / 2 + mx0 * 60,
     cy = H / 2 + my0 * 60,
     M = Math.max(W, H),
-    hue = (i) => `hsl(${(i * 26 + s * 40) % 360} 100% 62%`;
-  x.fillStyle = "#07021d";
+    hue = (i) => `hsl(${205 + ((i * 7) % 40)} 90% 66%`;
+  x.fillStyle = "#060b18";
   x.fillRect(0, 0, W, H);
   const gl = x.createRadialGradient(cx, cy, 0, cx, cy, M * 0.6);
-  gl.addColorStop(0, "#7b2ff7aa");
-  gl.addColorStop(1, "#07021d00");
+  gl.addColorStop(0, "#2f5fd0aa");
+  gl.addColorStop(1, "#060b1800");
   x.fillStyle = gl;
   x.fillRect(0, 0, W, H);
   /* hexagon wormhole */
   const ring = (i) => {
-    const z = ((((i - s * 1.6) % 18) + 18) % 18) / 18 + 0.04,
+    const z = ((((i - s * 1.6 - warp * 40) % 18) + 18) % 18) / 18 + 0.04,
       r = (M * 0.07) / z,
       tw = s * 0.3 + z * 3;
     return {
@@ -400,7 +401,7 @@ function tech(t) {
   });
   /* light streaks */
   stars.forEach((p, i) => {
-    const z = ((((p.z - s * 0.35) % 1) + 1) % 1) + 0.05,
+    const z = ((((p.z - s * 0.35 - warp * 4) % 1) + 1) % 1) + 0.05,
       d = (p.r * M * 0.12) / z,
       e = d * 1.12,
       c = Math.cos(p.a),
@@ -416,87 +417,78 @@ function tech(t) {
   const f = Math.min(W / 11, 110),
     y = H / 2;
   x.textAlign = "center";
+  x.save();
+  x.translate(W / 2, y);
+  x.scale(1 + warp * 5, 1 + warp * 5);
+  x.translate(-W / 2, -y);
+  x.globalAlpha = Math.max(0, 1 - warp * 2);
   const sh = x.createRadialGradient(W / 2, y, 0, W / 2, y, f * 6);
-  sh.addColorStop(0, "#07021dee");
-  sh.addColorStop(1, "#07021d00");
+  sh.addColorStop(0, "#060b18ee");
+  sh.addColorStop(1, "#060b1800");
   x.fillStyle = sh;
   x.fillRect(0, y - f * 3, W, f * 6);
   x.font = `800 ${f}px Unbounded,sans-serif`;
   [
-    ["#ff3d9a", -4],
-    ["#22e4ff", 4],
+    ["#7c8cff", -4],
+    ["#38cfe0", 4],
     ["#fff", 0],
   ].forEach(([c, o]) => {
     x.fillStyle = c;
     x.fillText("PAVANPRASHANTH", W / 2 + o, y, W * 0.92);
   });
   x.font = `500 ${f * 0.55}px Unbounded,sans-serif`;
-  x.fillStyle = "#ffd166";
+  x.fillStyle = "#f2c572";
   x.fillText("PORTFOLIO", W / 2, y + f * 0.95);
+  x.restore();
 }
 addEventListener("pointermove", (e) => {
   mx0 = e.clientX / innerWidth - 0.5;
   my0 = e.clientY / innerHeight - 0.5;
 });
-function shards(t) {
-  const d = Math.max(0, (t - t0) / 1000 - 0.15);
-  x.clearRect(0, 0, W, H);
-  for (const c of cells) {
-    x.save();
-    x.translate(
-      c.cx + (c.cx - ox) * d * c.v * 3,
-      c.cy + (c.cy - oy) * d * c.v * 3 + 700 * d * d,
-    );
-    x.rotate(c.s * d * 8);
-    x.scale(Math.cos(d * c.s * 9), 1);
-    x.beginPath();
-    c.p.forEach((q, k) => x[k ? "lineTo" : "moveTo"](q[0] - c.cx, q[1] - c.cy));
-    x.closePath();
-    x.save();
-    x.clip();
-    x.drawImage(snap, -c.cx, -c.cy);
-    x.restore();
-    x.strokeStyle = C[c.i % 4];
-    x.lineWidth = 2;
-    x.stroke();
-    x.restore();
-  }
-  if (d && d < 0.4) {
-    x.fillStyle = `rgba(255,240,200,${0.8 - d * 2})`;
-    x.fillRect(0, 0, W, H);
-  }
-}
 function enter() {
   done = true;
   $("#entry").remove();
   document.body.style.overflow = "";
   count();
 }
-function blast(px, py) {
+/* Click: fly into the tunnel, then the front page opens */
+function blast() {
   if (t0) return;
   if (calm) return enter();
-  snap.width = W;
-  snap.height = H;
-  snap.getContext("2d").drawImage(g, 0, 0);
-  build(px, py);
   $(".door").remove();
   t0 = performance.now();
-  g.animate(
-    [
-      { transform: "translate(12px,-8px)" },
-      { transform: "translate(-11px,7px)" },
-      { transform: "none" },
-    ],
-    300,
-  );
-  (function fall(t) {
+  let opening = false;
+  (function fly(t) {
     if (done) return;
-    shards(t);
-    t - t0 < 1600 ? requestAnimationFrame(fall) : enter();
+    const p = Math.min(1, Math.max(0, (t - t0) / 1500));
+    warp = p * p * p;
+    tech(t);
+    if (p > 0.6 && !opening) {
+      opening = true;
+      const ease = "cubic-bezier(.2,.7,.2,1)";
+      $("#entry").animate(
+        [
+          { opacity: 1, transform: "scale(1)" },
+          { opacity: 0, transform: "scale(1.5)" },
+        ],
+        { duration: 800, easing: ease, fill: "forwards" },
+      );
+      document.querySelectorAll("main, nav").forEach((el) =>
+        el.animate(
+          [
+            { opacity: 0, transform: "scale(.82)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 900, easing: ease },
+        ),
+      );
+      setTimeout(enter, 850);
+    }
+    requestAnimationFrame(fly);
   })(t0);
 }
 const E = $("#entry");
-E.onclick = (e) => blast(e.clientX || undefined, e.clientY || undefined);
+E.onclick = (e) => blast();
 E.onkeydown = (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
@@ -665,72 +657,6 @@ deck.onpointermove = (e) => {
   stack[0].style.transform = `rotateY(${(v - 0.5) * 24}deg)`;
 };
 deck.onpointerleave = lay;
-/* 3D scene */
-try {
-  const r = new THREE.WebGLRenderer({
-      canvas: $("#bg"),
-      alpha: true,
-      antialias: true,
-    }),
-    sc = new THREE.Scene(),
-    cam = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
-  cam.position.z = 14;
-  const G = [
-    new THREE.TorusKnotGeometry(1, 0.32, 90, 12),
-    new THREE.IcosahedronGeometry(1.2),
-    new THREE.OctahedronGeometry(1.2),
-    new THREE.TorusGeometry(1, 0.35, 12, 40),
-    new THREE.BoxGeometry(1.4, 1.4, 1.4),
-  ];
-  sc.add(new THREE.AmbientLight(0xffffff, 0.5));
-  const l = new THREE.DirectionalLight(0xffffff, 0.9);
-  l.position.set(3, 5, 6);
-  sc.add(l);
-  const O = Array.from({ length: 16 }, (_, i) => {
-    const m = new THREE.Mesh(
-      G[i % 5],
-      new THREE.MeshPhongMaterial({
-        color: C[i % 4],
-        shininess: 90,
-        flatShading: true,
-        transparent: true,
-        opacity: 0.65,
-        wireframe: i % 3 == 0,
-      }),
-    );
-    m.position.set(
-      (i % 2 ? 1 : -1) * (5 + Math.random() * 7),
-      14 - i * 2.2 + Math.random() * 3,
-      -Math.random() * 9,
-    );
-    m.scale.setScalar(0.5 + Math.random() * 0.6);
-    sc.add(m);
-    return m;
-  });
-  const size = () => {
-    r.setPixelRatio(Math.min(devicePixelRatio, 2));
-    r.setSize(innerWidth, innerHeight, false);
-    cam.aspect = innerWidth / innerHeight;
-    cam.updateProjectionMatrix();
-  };
-  size();
-  addEventListener("resize", size);
-  let mx = 0;
-  addEventListener("pointermove", (e) => (mx = e.clientX / innerWidth - 0.5));
-  (function loop() {
-    O.forEach((m, i) => {
-      if (!calm) {
-        m.rotation.x += 0.004 + i * 0.0002;
-        m.rotation.y += 0.007;
-      }
-    });
-    cam.position.x += (mx * 3 - cam.position.x) * 0.04;
-    cam.position.y = -scrollY / 120;
-    r.render(sc, cam);
-    requestAnimationFrame(loop);
-  })();
-} catch (e) {}
-
 document.querySelectorAll(".flip").forEach(
   (c) =>
     (c.onkeydown = (e) => {
@@ -804,3 +730,5 @@ const link = () => {
 };
 $("#who").oninput = $("#msg").oninput = link;
 link();
+
+$(".go") && ($(".go").textContent = "Click to enter my portfolio");
