@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #160a3a;
+  --bg: #0b1124;
   --ink: #fff;
-  --soft: #d7cffa;
-  --pink: #ff3d9a;
-  --cyan: #22e4ff;
-  --sun: #ffd166;
-  --lime: #8dff6a;
-  --card: #2a1766;
+  --soft: #c6d0ea;
+  --pink: #7c8cff;
+  --cyan: #38cfe0;
+  --sun: #f2c572;
+  --lime: #5fd6a4;
+  --card: #152040;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -113,7 +113,7 @@ h1 {
     sans-serif;
   text-decoration: none;
   color: var(--ink);
-  background: #160a3acc;
+  background: #0b1124cc;
   cursor: pointer;
 }
 .btn.fill {
@@ -144,7 +144,7 @@ h1 {
   border-radius: 20px;
   border: 2px solid #fff8;
   padding: 10px;
-  color: #160a3a;
+  color: #0b1124;
   font-weight: 600;
 }
 #spin b {
@@ -231,7 +231,7 @@ h1 {
   }
 }
 .panel {
-  background: #2a1766e6;
+  background: #152040e6;
   border-radius: 24px;
   padding: 26px;
   border-top: 6px solid var(--c);
@@ -245,10 +245,9 @@ h1 {
   display: grid;
   place-content: center;
   font: 800 2rem Unbounded;
-  color: #160a3a;
+  color: #0b1124;
   background: var(--c);
-  border: 8px double #160a3a;
-  animation: coin 4s linear infinite;
+  border: 8px double #0b1124;
 }
 @keyframes coin {
   to {
@@ -277,7 +276,7 @@ h1 {
   text-align: center;
   padding: 20px 16px 8vh;
   pointer-events: none;
-  background: linear-gradient(transparent 55%, #160a3ae6);
+  background: linear-gradient(transparent 55%, #0b1124e6);
 }
 .door button {
   pointer-events: auto;
@@ -311,7 +310,7 @@ h1 {
   padding: 12px 24px;
   border: 2px solid var(--cyan);
   border-radius: 40px;
-  background: #07021dd9;
+  background: #060b18d9;
   animation: pulse 1.6s infinite;
 }
 @keyframes pulse {
@@ -340,9 +339,9 @@ h1 {
   font:
     16px ui-monospace,
     monospace;
-  background: #07021d;
+  background: #060b18;
   border: 1px solid var(--cyan);
-  border-top: 22px solid #2a1766;
+  border-top: 22px solid #152040;
   border-radius: 12px;
   padding: 16px;
   margin-top: 20px;
@@ -453,12 +452,12 @@ h1 {
     linear-gradient(
         115deg,
         transparent 30%,
-        #22e4ff55 45%,
-        #ff3d9a55 55%,
+        #38cfe055 45%,
+        #7c8cff55 55%,
         transparent 70%
       )
       var(--x, 0) 0/250% 100%,
-    #22135a;
+    #121c38;
 }
 .chip {
   display: block;
@@ -469,7 +468,7 @@ h1 {
   background: repeating-linear-gradient(
     90deg,
     var(--c) 0 8px,
-    #160a3a 8px 10px
+    #0b1124 8px 10px
   );
 }
 @media (max-width: 760px) {
@@ -530,18 +529,18 @@ h1 {
   transform-style: preserve-3d;
   background: radial-gradient(
     circle at 35% 30%,
-    #22e4ff44,
-    #3b1d8f55 55%,
+    #38cfe044,
+    #24386e55 55%,
     #0000 72%
   );
   box-shadow:
-    0 0 40px #22e4ff66,
-    inset 0 0 30px #22e4ff55;
+    0 0 40px #38cfe066,
+    inset 0 0 30px #38cfe055;
 }
 .globe i {
   position: absolute;
   inset: 0;
-  border: 1px solid #22e4ff77;
+  border: 1px solid #38cfe077;
   border-radius: 50%;
   animation: mer 12s linear infinite;
 }
@@ -559,7 +558,7 @@ h1 {
   right: var(--l);
   top: var(--t);
   height: 1px;
-  background: #22e4ff55;
+  background: #38cfe055;
 }
 .base {
   position: absolute;
@@ -569,9 +568,9 @@ h1 {
   height: 50px;
   margin-left: -110px;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--pink), #3b1d8f, var(--cyan));
+  background: linear-gradient(90deg, var(--pink), #24386e, var(--cyan));
   box-shadow:
-    0 12px 0 #2a1766,
+    0 12px 0 #152040,
     0 0 40px var(--cyan);
 }
 .stem {
@@ -589,8 +588,8 @@ h1 {
     sans-serif;
   padding: 8px 18px;
   border-radius: 30px;
-  border: 2px solid var(--c, #22e4ff);
-  background: #160a3a;
+  border: 2px solid var(--c, #38cfe0);
+  background: #0b1124;
   color: #fff;
   cursor: pointer;
 }
@@ -615,8 +614,8 @@ h1 {
 .box textarea {
   font: inherit;
   color: #fff;
-  background: #2a1766;
-  border: 2px solid #22e4ff77;
+  background: #152040;
+  border: 2px solid #38cfe077;
   border-radius: 14px;
   padding: 12px 16px;
   width: 100%;
@@ -625,7 +624,7 @@ h1 {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: #07021df2;
+  background: #060b18f2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -643,5 +642,27 @@ h1 {
 @media (max-width: 760px) {
   .hero {
     grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== Professional background and finish ===== */
+#bg {
+  background:
+    radial-gradient(900px 600px at 85% 0%, #2f5fd04d, transparent 70%),
+    radial-gradient(800px 600px at 0% 45%, #1aa6a633, transparent 70%),
+    radial-gradient(900px 700px at 70% 100%, #5b4bd03d, transparent 70%),
+    linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(160deg, #0b1124, #0d1730 55%, #090e1f);
+}
+.glitch { text-shadow: 0 6px 30px #38cfe055; }
+.btn.fill { color: #060b18; }
+/* Rotating prize medals */
+.medal {
+  animation: medal-spin 4s linear infinite;
+}
+@keyframes medal-spin {
+  to {
+    transform: rotateY(360deg);
   }
 }
