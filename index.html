@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pavanprashanth M | 3D Portfolio</title>
+    <meta
+      name="claude:search"
+      content="A colourful 3D portfolio for Pavanprashanth M, a computer science undergraduate. Break a glass entry screen, then explore a rotating photo, a skills carousel, flip cards for projects, internships, prizes and contact links."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="entry" role="button" tabindex="0" aria-label="Enter portfolio">
+      <canvas id="glass"></canvas>
+      <div class="door"><p class="go">Click to blast into my portfolio</p></div>
+    </div>
+    <nav>
+      <a href="#edu">Education</a><a href="#certs">Certificates</a
+      ><a href="#skills">Skills</a><a href="#work">Projects</a
+      ><a href="#exp">Internships</a><a href="#wins">Prizes</a
+      ><a href="#contact">Connect</a>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="lead">
+          <h1 class="glitch">Pavanprashanth M</h1>
+          <p class="role"><span id="type"></span><em>|</em></p>
+          <a class="btn fill" href="#work">See my projects</a
+          ><a class="btn" href="#contact">Let’s connect</a>
+        </div>
+        <div
+          id="orb"
+          aria-label="Rotating cloud of my skills. Drag to spin."
+        ></div>
+        <div class="stats">
+          <a href="#work"><b data-n="7">7</b>projects</a
+          ><a href="#exp"><b data-n="2">2</b>internships</a
+          ><a href="#wins"><b data-n="3">3</b>prizes</a
+          ><a href="#edu"><b data-n="8.4">8.4</b>CGPA</a>
+        </div>
+      </section>
+      <section id="edu">
+        <h2>Education circuit</h2>
+        <div id="line">
+          <i></i>
+          <article class="node" style="--c: var(--sun); --p: 84">
+            <div class="gauge"><b>8.4</b></div>
+            <div class="panel tilt">
+              <h3>B.E. Computer Science</h3>
+              <p><b>SRM Valliammai Engineering College</b><br />2023 – 2027</p>
+            </div>
+          </article>
+          <article class="node" style="--c: var(--cyan); --p: 77">
+            <div class="gauge"><b>77%</b></div>
+            <div class="panel tilt">
+              <h3>Higher Secondary (HSC)</h3>
+              <p>
+                <b>Neelan Matriculation Higher Secondary School</b><br />2022 –
+                2023
+              </p>
+            </div>
+          </article>
+          <article class="node" style="--c: var(--lime); --p: 80">
+            <div class="gauge"><b>80%</b></div>
+            <div class="panel tilt">
+              <h3>Secondary School (SSLC)</h3>
+              <p>
+                <b>Neelan Matriculation Higher Secondary School</b><br />2020 –
+                2021 (All Pass)
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills in orbit</h2>
+        <p>Drag to spin.</p>
+        <div class="drum" id="drum"><div id="spin"></div></div>
+      </section>
+      <section id="certs" class="mid">
+        <h2>Certificate deck</h2>
+        <div id="deck">
+          <div class="holo" style="--c: var(--cyan)">
+            <span class="chip"></span>
+            <h3>Python for Data Science</h3>
+            <p>NPTEL</p>
+            <button class="view corner" data-g="c" data-k="python">View</button>
+          </div>
+          <div class="holo" style="--c: var(--pink)">
+            <span class="chip"></span>
+            <h3>CCNA level 1</h3>
+            <p>Sandsbond Networking</p>
+            <button class="view corner" data-g="c" data-k="ccna">View</button>
+          </div>
+          <div class="holo" style="--c: var(--sun)">
+            <span class="chip"></span>
+            <h3>Palo Alto Firewall</h3>
+            <p>Suren Networking</p>
+            <button class="view corner" data-g="c" data-k="paloalto">
+              View
+            </button>
+          </div>
+          <div class="holo" style="--c: var(--lime)">
+            <span class="chip"></span>
+            <h3>Java, MySQL, JavaScript</h3>
+            <p>CodeBuilders</p>
+            <button class="view corner" data-g="c" data-k="code">View</button>
+          </div>
+        </div>
+        <p>Tap the top card to deal the next one.</p>
+      </section>
+      <section id="work">
+        <h2>Projects</h2>
+        <p style="margin-bottom: 20px">Tap a card to turn it over.</p>
+        <div class="grid" id="proj"></div>
+      </section>
+      <section id="exp">
+        <h2>Internships</h2>
+        <div class="grid">
+          <article class="panel tilt" style="--c: var(--cyan)">
+            <h3>Machine Learning Intern</h3>
+            <p><b>Gradtwin Services</b>, Jul – Oct 2026</p>
+            <p>
+              Data preprocessing, model training and evaluation with Python,
+              Pandas, NumPy and Scikit-learn.
+            </p>
+            <button class="view" data-g="i" data-k="gradtwin">
+              View certificate
+            </button>
+          </article>
+          <article class="panel tilt" style="--c: var(--pink)">
+            <h3>Web & MERN Stack Intern</h3>
+            <p><b>DYNX</b>, Jan – Feb 2026</p>
+            <p>
+              Built responsive React.js interfaces, integrated REST APIs and
+              managed MongoDB databases.
+            </p>
+            <button class="view" data-g="i" data-k="dynx">
+              View certificate
+            </button>
+          </article>
+        </div>
+      </section>
+      <section id="wins">
+        <h2>Prizes</h2>
+        <div class="grid mid">
+          <div style="--c: var(--sun)">
+            <div class="medal">1</div>
+            <h3>Logotron</h3>
+            <p>Web design, intra-college, 2026</p>
+          </div>
+          <div style="--c: var(--cyan)">
+            <div class="medal">2</div>
+            <h3>Protoclash</h3>
+            <p>UI/UX design, intra-college, 2025</p>
+          </div>
+          <div style="--c: var(--pink)">
+            <div class="medal">3</div>
+            <h3>AIRO 5.0</h3>
+            <p>National symposium, Sairam Engineering College, 2025</p>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="mid">
+        <h2>Connect with me</h2>
+        <p>
+          Hiring or have a project? Write a message and send it to my inbox.
+        </p>
+        <div class="box">
+          <input
+            id="who"
+            placeholder="Your name and company"
+            aria-label="Your name and company"
+          /><textarea
+            id="msg"
+            rows="5"
+            placeholder="Your message"
+            aria-label="Your message"
+          ></textarea>
+          <div>
+            <a class="btn fill" id="mail">Send with mail app</a
+            ><a class="btn" id="gmail" target="_blank" rel="noopener"
+              >Send with Gmail</a
+            >
+          </div>
+        </div>
+        <p style="margin-top: 20px">
+          mpavanprashanth@gmail.com<br />+91 89036 29132
+        </p>
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://www.linkedin.com/in/pavanprashanth-m"
+          >LinkedIn</a
+        ><a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://github.com/Pavanprashanth-05"
+          >GitHub</a
+        >
+      </section>
+    </main>
+    <div id="box" role="dialog" aria-label="Certificate" hidden>
+      <button class="btn fill">Close</button>
+      <p></p>
+      <img alt="Certificate" />
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="links.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
